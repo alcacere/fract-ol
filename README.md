@@ -35,12 +35,11 @@ Highlights:
 
 ## Instructions
 
-Requirements: Linux with X11 (`libx11-dev`, `libxext-dev`, `zlib1g-dev`). The Makefile expects [libft](https://github.com/alcacere/libft) in `./libft` and [MiniLibX](https://github.com/42Paris/minilibx-linux) in `./minilibx-linux`:
+Requirements: Linux with X11 (`libx11-dev`, `libxext-dev`, `libbsd-dev`, `zlib1g-dev`). [libft](https://github.com/alcacere/libft) is included as a git submodule; [MiniLibX](https://github.com/42Paris/minilibx-linux) goes in `./minilibx-linux`:
 
 ```bash
-git clone https://github.com/alcacere/fract-ol.git
+git clone --recurse-submodules https://github.com/alcacere/fract-ol.git
 cd fract-ol
-git clone https://github.com/alcacere/libft.git libft
 git clone https://github.com/42Paris/minilibx-linux.git minilibx-linux
 make
 ```
