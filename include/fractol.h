@@ -81,12 +81,13 @@ int			calculate_mandelbrot(double c_r, double c_i, int m_i);
 int			calculate_julia(t_fractal *f, double z_r, double z_i, int m_i);
 int			calculate_burning_ship(double c_r, double c_i, int m_i);
 
-int			key_handler(int keycode, t_fractal *f);
-int			mouse_handler(int button, int x, int y, t_fractal *f);
+int			key_handler(int keycode, void *param);
+int			mouse_handler(int button, int x, int y, void *param);
 int			mouse_motion_handler(int x, int y, t_fractal *f);
 
 void		arg_error(void);
 int			close_handler(t_fractal *f);
+void		reset_view(t_fractal *f);
 void		range_error(void);
 
 double		ft_atod(char *str);
