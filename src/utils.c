@@ -75,3 +75,11 @@ double	ft_atod(char *str)
 	res = get_value(str);
 	return (res * sign);
 }
+
+void	reset_view(t_fractal *f)
+{
+	f->zoom = 1.0;
+	f->offset_x = 0.0;
+	f->offset_y = 0.0;
+	render_fractal(f);
+}

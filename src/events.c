@@ -26,8 +26,11 @@ static void	handle_complex_move(int keycode, t_fractal *f)
 		f->offset_x += move_step;
 }
 
-int	key_handler(int keycode, t_fractal *f)
+int	key_handler(int keycode, void *param)
 {
+	t_fractal	*f;
+
+	f = (t_fractal *)param;
 	if (keycode == KEY_ESC)
 		close_handler(f);
 	else if (keycode == KEY_C)
@@ -42,23 +45,20 @@ int	key_handler(int keycode, t_fractal *f)
 		render_fractal(f);
 	}
 	else if (keycode == KEY_R)
-	{
-		f->zoom = 1.0;
-		f->offset_x = 0.0;
-		f->offset_y = 0.0;
-		render_fractal(f);
-	}
+		reset_view(f);
 	else if (keycode == KEY_U || keycode == KEY_D)
 		key_iteration_handler(keycode, f);
 	return (0);
 }
 
-int	mouse_handler(int button, int x, int y, t_fractal *f)
+int	mouse_handler(int button, int x, int y, void *param)
 {
+	t_fractal	*f;
 	double		zoom_factor;
 	t_complex	mouse_before;
 	t_complex	mouse_after;
 
+	f = (t_fractal *)param;
 	if (button == MOUSE_WHEEL_UP || button == MOUSE_WHEEL_DOWN)
 	{
 		if (button == MOUSE_WHEEL_UP)
